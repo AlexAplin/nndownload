@@ -2010,11 +2010,11 @@ def collect_video_parameters(session: requests.Session, template_params: dict, p
         template_params["description"] = params["video"]["description"]
 
         template_params["thumbnail_url"] = (  # Use highest quality thumbnail available
-                params["video"]["thumbnail"]["ogp"]
-                or params["video"]["thumbnail"]["player"]
+                params["video"]["thumbnail"]["player"]
                 or params["video"]["thumbnail"]["large"]
                 or params["video"]["thumbnail"]["middle"]
-                or params["video"]["thumbnail"]["normal"])
+                or params["video"]["thumbnail"]["normal"]
+                or params["video"]["thumbnail"]["ogp"])
 
         template_params["threads"] = params["comment"]["threads"]
         template_params["thread_id"] = int(params["comment"]["threads"][0]["id"])
